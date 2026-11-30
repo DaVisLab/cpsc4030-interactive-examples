@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Making Sense of Density</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="." aria-label="Making Sense of Density home"><span class="brand-mark">✳</span><span>THE DATA<br>FIELD NOTES</span></a>
+      <div class="sidebar-heading"><span>EXPLORATION 01</span><span> / 05</span></div>
+      <h2>Dealing with<br>complexity<span class="accent">.</span></h2>
+      <p class="sidebar-copy">A closer look at a crowded dataset.</p>
+      <div class="nav-label">TECHNIQUES <span>05</span></div>
+      <nav aria-label="Visualization techniques" id="techniques">
+        <button class="technique active" data-mode="fisheye"><span class="nav-number">01</span><span>Fisheye lens</span><span class="nav-arrow">↗</span></button>
+        <button class="technique" data-mode="zoom"><span class="nav-number">02</span><span>Pan &amp; zoom</span><span class="nav-arrow">↗</span></button>
+        <button class="technique" data-mode="sliders"><span class="nav-number">03</span><span>Slider filter</span><span class="nav-arrow">↗</span></button>
+        <button class="technique" data-mode="brush"><span class="nav-number">04</span><span>Brush &amp; filter</span><span class="nav-arrow">↗</span></button>
+        <button class="technique" data-mode="density"><span class="nav-number">05</span><span>Density plot</span><span class="nav-arrow">↗</span></button>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> VISUALIZATION LAB <span>2026</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><span class="topbar-kicker">INTERACTIVE STUDY</span><span class="topbar-divider">/</span><span>Diamonds dataset</span></div><a href="https://github.com/mwaskom/seaborn-data/blob/master/diamonds.csv" target="_blank" rel="noopener">VIEW DATA SOURCE <span>↗</span></a></header>
+      <section class="content">
+        <div class="page-heading"><div><div class="eyebrow"><span class="small-square"></span> AN EXERCISE IN VISUAL EXPLORATION</div><h1>Making sense of <em>density.</em></h1><p>One dataset. Different ways to see it.</p></div><div class="heading-index"><span>FIG.</span><strong>01—05</strong></div></div>
+        <div class="workspace-heading"><div><div class="section-overline"><span id="mode-index">01</span> / TECHNIQUE</div><h2 id="mode-title">Fisheye lens</h2></div><div class="workspace-actions"><span class="live-label"><span class="status-dot"></span> INTERACTIVE</span><button id="reset" class="reset-button" title="Reset current view" aria-label="Reset current view">↺ <span>Reset view</span></button></div></div>
+        <div class="visualization">
+          <div class="chart-header"><div><span class="chart-kicker">THE DIAMONDS DATASET</span><h3>Price <span>vs.</span> carat weight</h3></div><div class="chart-count"><strong id="visible-count">—</strong><span> <span id="count-label">diamonds shown</span><br><span id="total-count">loading dataset</span></span></div></div>
+          <div class="chart-area" id="chart-area"><canvas id="plot"></canvas><svg id="chart" aria-label="Scatterplot of diamond price against carat weight" role="img"></svg><div class="chart-message" id="chart-message">Loading diamonds...</div></div>
+          <div class="chart-bottom"><span><span class="legend-dot"></span> EACH POINT REPRESENTS ONE DIAMOND</span><span id="chart-hint">MOVE YOUR POINTER OVER THE PLOT</span></div>
+          <div id="controls" class="controls"></div>
+        </div>
+        <div class="bottom-meta"><div><span class="meta-label">DATASET</span><strong>Diamonds</strong><span>Price and attributes of round-cut diamonds</span></div><div><span class="meta-label">VARIABLES</span><strong>Carat × Price</strong><span>Weight in carats / price in US dollars</span></div><div class="meta-source"><span class="meta-label">SOURCE</span><strong>ggplot2 / seaborn</strong><span>53,940 observations</span></div></div>
+      </section>
+      <footer class="page-footer"><span>THE DATA FIELD NOTES <span class="footer-dot">●</span> VISUALIZATION LAB</span><span>LOOK CLOSER. FIND MORE.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
